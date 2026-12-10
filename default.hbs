@@ -13,7 +13,7 @@
     <script>
         /* Theme + mode system
            - data-theme: design language (currently only "viridis")
-           - data-mode:  variant within theme ("light" | "dark"; absent = follow system)
+           - data-mode:  effective variant ("light" | "dark")
            localStorage:
            - jm-theme: theme key (default "viridis")
            - jm-mode:  "system" | "light" | "dark"  (default "system") */
@@ -21,6 +21,8 @@
             var THEME_KEY = 'jm-theme';
             var MODE_KEY = 'jm-mode';
             var DEFAULT_THEME = 'viridis';
+            var root = document.documentElement;
+            var systemScheme = window.matchMedia('(prefers-color-scheme: dark)');
 
             // Migrate legacy localStorage `theme` (which stored a mode value)
             var legacy = localStorage.getItem('theme');
@@ -34,30 +36,21 @@
             var theme = localStorage.getItem(THEME_KEY) || DEFAULT_THEME;
             var mode = localStorage.getItem(MODE_KEY) || 'system';
 
-            document.documentElement.setAttribute('data-theme', theme);
+            root.setAttribute('data-theme', theme);
             applyMode(mode);
 
             function applyMode(m) {
-                if (m === 'light' || m === 'dark') {
-                    document.documentElement.setAttribute('data-mode', m);
-                } else {
-                    document.documentElement.removeAttribute('data-mode');
-                }
+                var effective = m === 'light' || m === 'dark' ? m : (systemScheme.matches ? 'dark' : 'light');
+                root.setAttribute('data-mode', effective);
                 updateToggleState();
             }
 
-            // Apply mode with a brief transition window for smooth theme swaps.
-            // Skips the transition on first call (initial page load).
-            var initialized = false;
+            // Initial page load calls applyMode directly to avoid a transition.
             function applyModeAnimated(m) {
-                if (!initialized) {
-                    applyMode(m);
-                    initialized = true;
-                    return;
-                }
-                var root = document.documentElement;
                 root.classList.add('theme-transitioning');
                 applyMode(m);
+                // Broadcast so other UI (footer select, etc.) can sync.
+                window.dispatchEvent(new CustomEvent('jm:mode-change', { detail: { mode: m } }));
                 // Remove after transition completes (matches global.css 220ms)
                 window.clearTimeout(applyModeAnimated._t);
                 applyModeAnimated._t = window.setTimeout(function () {
@@ -65,17 +58,9 @@
                 }, 260);
             }
 
-            function effectiveMode() {
-                var m = localStorage.getItem(MODE_KEY) || 'system';
-                if (m === 'system') {
-                    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-                }
-                return m;
-            }
-
             function updateToggleState() {
                 var toggle = document.querySelector('.gh-theme-toggle');
-                if (toggle) { toggle.setAttribute('aria-pressed', effectiveMode() === 'dark' ? 'true' : 'false'); }
+                if (toggle) { toggle.setAttribute('aria-pressed', root.getAttribute('data-mode') === 'dark' ? 'true' : 'false'); }
             }
 
             // Expose
@@ -86,30 +71,27 @@
                     localStorage.setItem(MODE_KEY, m);
                 }
                 applyModeAnimated(m);
-                // Broadcast so other UI (footer select, etc.) can sync
-                window.dispatchEvent(new CustomEvent('jm:mode-change', { detail: { mode: m } }));
             };
             window.toggleTheme = function() {
-                window.setMode(effectiveMode() === 'dark' ? 'light' : 'dark');
+                window.setMode(root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark');
             };
             window.getMode = function() { return localStorage.getItem(MODE_KEY) || 'system'; };
 
             // React to system changes when in "system" mode
-            var mq = window.matchMedia('(prefers-color-scheme: dark)');
             var listener = function() {
                 if (window.getMode() === 'system') {
-                    // Animate the swap when OS preference flips
-                    var root = document.documentElement;
-                    root.classList.add('theme-transitioning');
-                    window.clearTimeout(applyModeAnimated._t);
-                    applyModeAnimated._t = window.setTimeout(function () {
-                        root.classList.remove('theme-transitioning');
-                    }, 260);
-                    updateToggleState();
+                    applyModeAnimated('system');
                 }
             };
-            if (mq.addEventListener) { mq.addEventListener('change', listener); }
-            else if (mq.addListener) { mq.addListener(listener); }
+            if (systemScheme.addEventListener) { systemScheme.addEventListener('change', listener); }
+            else if (systemScheme.addListener) { systemScheme.addListener(listener); }
+
+            // Keep this tab in sync when another tab changes the saved mode.
+            window.addEventListener('storage', function(event) {
+                if (event.key === MODE_KEY || event.key === null) {
+                    applyModeAnimated(window.getMode());
+                }
+            });
 
             // Initialize toggle state once DOM is ready
             document.addEventListener('DOMContentLoaded', updateToggleState);

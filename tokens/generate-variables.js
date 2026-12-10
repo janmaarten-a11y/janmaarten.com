@@ -113,6 +113,60 @@ lines.push('  --color-dark: var(--color-gray-900);');
 lines.push('  --color-mid: var(--color-gray-400);');
 lines.push('}');
 
+// Legacy aliases used by Kyoto-era styles.
+const legacyLightColors = {
+  '--brand-color': 'var(--ghost-accent-color, var(--color-teal))',
+  '--primary-text-color': 'var(--color-gray-900)',
+  '--secondary-text-color': 'var(--color-gray-600)',
+  '--tertiary-text-color': 'var(--color-gray-500)',
+  '--diabled-background-color': 'var(--tertiary-text-color)',
+  '--divider-color': 'rgb(0 0 0 / 10%)',
+  '--input-background-color': 'rgb(0 0 0 / 8%)',
+  '--hero-background-color': 'rgb(0 0 0 / 4%)',
+  '--underline-color': 'var(--color-teal)',
+  '--base-contrast': 'var(--color-gray-100)',
+  '--background-color': 'var(--color-gray-100)',
+};
+const legacyDarkColors = {
+  '--primary-text-color': 'var(--color-gray-100)',
+  '--secondary-text-color': 'var(--color-gray-200)',
+  '--tertiary-text-color': 'var(--color-gray-300)',
+  '--darker-gray-color': 'var(--primary-text-color)',
+  '--divider-color': 'rgb(255 255 255 / 12%)',
+  '--input-background-color': 'rgb(255 255 255 / 8%)',
+  '--hero-background-color': 'rgb(255 255 255 / 6%)',
+  '--base-contrast': 'var(--color-gray-900)',
+  '--background-color': 'var(--color-gray-800)',
+  '--underline-color': 'var(--color-teal-alt)',
+  '--brand-color': 'var(--color-teal-alt)',
+  '--color-lighter-gray': 'rgb(255 255 255 / 10%)',
+};
+function pushColorProperties(properties, indentation = '  ') {
+  for (const [name, value] of Object.entries(properties)) {
+    lines.push(`${indentation}${name}: ${value};`);
+  }
+}
+
+lines.push('');
+lines.push('/* Legacy theme colors */');
+lines.push(':root {');
+pushColorProperties(legacyLightColors);
+lines.push('}');
+
+lines.push('');
+lines.push(':root.has-light-text,');
+lines.push(':root.dark-page,');
+lines.push(':root[data-mode="dark"] {');
+pushColorProperties(legacyDarkColors);
+lines.push('}');
+
+lines.push('');
+lines.push('@media (prefers-color-scheme: dark) {');
+lines.push('  :root:not([data-mode]) {');
+pushColorProperties(legacyDarkColors, '    ');
+lines.push('  }');
+lines.push('}');
+
 // Light theme
 lines.push('');
 lines.push(':root,');
