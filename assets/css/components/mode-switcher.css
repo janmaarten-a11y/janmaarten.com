@@ -3,6 +3,7 @@
    Used in the site footer. */
 
 .mode-switcher {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: var(--space-2xs);
@@ -19,6 +20,17 @@
     cursor: pointer;
 }
 
+.mode-switcher::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: calc(var(--space-s) + 1px);
+    width: 0.7em;
+    height: 0.5em;
+    background-color: var(--color-text);
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M1.5 1.5 6 6l4.5-4.5'/></svg>") no-repeat center / contain;
+    pointer-events: none;
+}
+
 .mode-switcher__select {
     appearance: none;
     -webkit-appearance: none;
@@ -27,16 +39,12 @@
     color: var(--color-text);
     border: 1px solid var(--color-bg-accent-2);
     border-radius: 999px;
-    padding: var(--space-3xs) calc(var(--space-s) + 1.25em) var(--space-3xs) var(--space-s);
+    padding: var(--space-3xs) var(--space-s);
+    padding-inline-end: calc(var(--space-s) + 1.25em);
     font: inherit;
     font-weight: var(--font-semi-bold, 600);
     line-height: 1.2;
     cursor: pointer;
-    /* Caret */
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'><path d='M1.5 1.5 6 6l4.5-4.5'/></svg>");
-    background-repeat: no-repeat;
-    background-position: right var(--space-s) center;
-    background-size: 0.7em auto;
     transition: border-color var(--transition-duration) var(--transition-timing),
                 background-color var(--transition-duration) var(--transition-timing);
 }
@@ -66,6 +74,17 @@
     }
     :root:not([data-mode="light"]) .mode-switcher__select:hover {
         border-color: var(--color-primary);
+    }
+}
+
+@media (forced-colors: active) {
+    .mode-switcher::after {
+        display: none;
+    }
+
+    .mode-switcher__select {
+        appearance: auto;
+        padding-inline-end: var(--space-s);
     }
 }
 

@@ -13,7 +13,7 @@ Key characteristics:
 - **OKLCH design tokens** in `tokens/tokens.json`, generated into CSS custom properties by `tokens/generate-variables.js` → `assets/css/base/variables.css`
 - **Fluid typography & spacing** via `clamp()` — every type step and spacing token scales smoothly between 320px and 1360px viewports without breakpoints
 - **CUBE CSS** methodology (Composition / Utility / Block / Exception) layered on top of the legacy Kyoto styles, progressively replacing them
-- **Theme + mode model**: `data-theme="viridis"` + `data-mode="light|dark"` (absent = follow OS). Light is the brand canon; dark is fully designed, not an afterthought.
+- **Theme + mode model**: `data-theme="viridis"` + `data-mode="light|dark"` for the active palette. System follows the OS preference.
 - **WCAG 2.2 AA** target, audited via subagent + manual checks; reduced-motion honoured throughout
 - **Custom web components** for editorial long-form (sidenotes, pull quotes, citation cards, footnotes) authored in Ghost's HTML card editor
 
@@ -164,7 +164,7 @@ Pick the colour in Ghost's callout card UI — no HTML editing needed.
 `<html data-theme="viridis" data-mode="...">` on every page.
 
 - **Theme** = design language. Currently only `viridis`; the architecture leaves room for CRT, Retro, Pixel themes etc. without coupling them to colour-scheme.
-- **Mode** = light / dark / system. `data-mode` is absent when the user pref is `system`, letting `prefers-color-scheme` take over.
+- **Mode** = light / dark / system. `data-mode` reflects the active palette, including when System follows the OS. When JavaScript is unavailable, the core palette follows `prefers-color-scheme` in CSS.
 - Mode is set via the footer `<select>` ("Appearance" — System / Light / Dark) or the binary moon/sun toggle in the header.
 - Smooth 220ms transition during a mode swap (skipped under `prefers-reduced-motion: reduce`).
 

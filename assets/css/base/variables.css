@@ -95,6 +95,55 @@
   --color-mid: var(--color-gray-400);
 }
 
+/* Legacy theme colors */
+:root {
+  --brand-color: var(--ghost-accent-color, var(--color-teal));
+  --primary-text-color: var(--color-gray-900);
+  --secondary-text-color: var(--color-gray-600);
+  --tertiary-text-color: var(--color-gray-500);
+  --diabled-background-color: var(--tertiary-text-color);
+  --divider-color: rgb(0 0 0 / 10%);
+  --input-background-color: rgb(0 0 0 / 8%);
+  --hero-background-color: rgb(0 0 0 / 4%);
+  --underline-color: var(--color-teal);
+  --base-contrast: var(--color-gray-100);
+  --background-color: var(--color-gray-100);
+}
+
+:root.has-light-text,
+:root.dark-page,
+:root[data-mode="dark"] {
+  --primary-text-color: var(--color-gray-100);
+  --secondary-text-color: var(--color-gray-200);
+  --tertiary-text-color: var(--color-gray-300);
+  --darker-gray-color: var(--primary-text-color);
+  --divider-color: rgb(255 255 255 / 12%);
+  --input-background-color: rgb(255 255 255 / 8%);
+  --hero-background-color: rgb(255 255 255 / 6%);
+  --base-contrast: var(--color-gray-900);
+  --background-color: var(--color-gray-800);
+  --underline-color: var(--color-teal-alt);
+  --brand-color: var(--color-teal-alt);
+  --color-lighter-gray: rgb(255 255 255 / 10%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) {
+    --primary-text-color: var(--color-gray-100);
+    --secondary-text-color: var(--color-gray-200);
+    --tertiary-text-color: var(--color-gray-300);
+    --darker-gray-color: var(--primary-text-color);
+    --divider-color: rgb(255 255 255 / 12%);
+    --input-background-color: rgb(255 255 255 / 8%);
+    --hero-background-color: rgb(255 255 255 / 6%);
+    --base-contrast: var(--color-gray-900);
+    --background-color: var(--color-gray-800);
+    --underline-color: var(--color-teal-alt);
+    --brand-color: var(--color-teal-alt);
+    --color-lighter-gray: rgb(255 255 255 / 10%);
+  }
+}
+
 :root,
 :root[data-mode="light"] {
   --color-text: var(--color-gray-800);

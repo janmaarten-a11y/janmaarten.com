@@ -150,3 +150,37 @@
 [data-mode="dark"] .gh-content [class*="kg-callout-card-"]:is(.kg-callout-card-blue, .kg-callout-card-green, .kg-callout-card-yellow, .kg-callout-card-red, .kg-callout-card-pink, .kg-callout-card-purple)::before {
     color: var(--c);
 }
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-mode]) .gh-content .kg-callout-card-blue,
+    :root:not([data-mode]) .gh-content .kg-callout-card-blue::before {
+        --c: oklch(72% 0.14 265);
+    }
+    :root:not([data-mode]) .gh-content .kg-callout-card-green,
+    :root:not([data-mode]) .gh-content .kg-callout-card-green::before {
+        --c: oklch(72% 0.13 175);
+    }
+    :root:not([data-mode]) .gh-content .kg-callout-card-yellow,
+    :root:not([data-mode]) .gh-content .kg-callout-card-yellow::before {
+        --c: oklch(80% 0.13 85);
+    }
+    :root:not([data-mode]) .gh-content .kg-callout-card-red,
+    :root:not([data-mode]) .gh-content .kg-callout-card-red::before {
+        --c: oklch(70% 0.16 25);
+    }
+    :root:not([data-mode]) .gh-content .kg-callout-card-pink,
+    :root:not([data-mode]) .gh-content .kg-callout-card-pink::before {
+        --c: oklch(75% 0.15 350);
+    }
+    :root:not([data-mode]) .gh-content .kg-callout-card-purple,
+    :root:not([data-mode]) .gh-content .kg-callout-card-purple::before {
+        --c: oklch(72% 0.15 310);
+    }
+
+    :root:not([data-mode]) .gh-content [class*="kg-callout-card-"]:is(.kg-callout-card-blue, .kg-callout-card-green, .kg-callout-card-yellow, .kg-callout-card-red, .kg-callout-card-pink, .kg-callout-card-purple) {
+        border-left-color: var(--c);
+    }
+    :root:not([data-mode]) .gh-content [class*="kg-callout-card-"]:is(.kg-callout-card-blue, .kg-callout-card-green, .kg-callout-card-yellow, .kg-callout-card-red, .kg-callout-card-pink, .kg-callout-card-purple)::before {
+        color: var(--c);
+    }
+}
